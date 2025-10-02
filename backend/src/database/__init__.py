@@ -1,4 +1,4 @@
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 from config.config import settings
 from core.database.models.base import Base
@@ -6,6 +6,10 @@ from core.database.models.base import Base
 engine = create_async_engine(
     settings.DB_URL,
 )
+
+async_session_maker = async_sessionmaker(bind=engine, expire_on_commit=False)
+
+
 
 
 async def drop_table_by_name(table_name: str) -> None:

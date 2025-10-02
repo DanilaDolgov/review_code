@@ -3,7 +3,7 @@ from typing import Optional
 from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from core.database.models.base import Base
+from src.config import Base
 
 
 class BlogORM(Base):
@@ -14,5 +14,3 @@ class BlogORM(Base):
     content: Mapped[str] = mapped_column(String, nullable=False)
     image_uri: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     created_at: Mapped[str] = mapped_column(String, nullable=False)
-
-    repr_cols_num: int = 3
